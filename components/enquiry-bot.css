@@ -1,0 +1,735 @@
+
+/* =========================================
+   EDITOR BHAI — LUXURY ENQUIRY EXPERIENCE
+   Ivory / champagne / editorial styling
+========================================= */
+
+.eb-bot-root {
+  --eb-ink: #302b26;
+  --eb-muted: #827a70;
+  --eb-soft: #a99a85;
+  --eb-gold: #ad9270;
+  --eb-gold-light: #d8c7ad;
+  --eb-line: #eae4da;
+  --eb-paper: #fffefa;
+  --eb-cream: #f8f5ef;
+
+  font-family: inherit;
+  color: var(--eb-ink);
+}
+
+/* ---------- Floating launcher ---------- */
+
+/* Premium floating enquiry launcher */
+.eb-bot-launcher {
+  position: fixed;
+  z-index: 9997;
+  right: 28px;
+  bottom: 26px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 58px;
+  padding: 8px 20px 8px 9px;
+
+  color: #342e27;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+
+  background: rgba(255, 254, 250, 0.96);
+  border: 1px solid #e5d8c5;
+  border-radius: 999px;
+
+  box-shadow:
+    0 8px 30px rgba(65, 52, 37, 0.10),
+    0 2px 6px rgba(65, 52, 37, 0.05);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  cursor: pointer;
+
+  transition:
+    box-shadow 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+/* Champagne circular icon */
+.eb-bot-launcher svg {
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 11px;
+
+  color: #fffdf8;
+  background: #a88d69;
+  border-radius: 50%;
+  stroke-width: 1.5;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.eb-bot-launcher span {
+  color: #514538;
+  white-space: nowrap;
+}
+
+.eb-bot-launcher:hover {
+  background: #fffefa;
+  border-color: #cbb494;
+  box-shadow: 0 12px 34px rgba(65, 52, 37, 0.15);
+}
+
+.eb-bot-launcher:hover svg {
+  background: #857052;
+  transform: rotate(-8deg);
+}
+
+@media (max-width: 480px) {
+  .eb-bot-launcher {
+    right: 15px;
+    bottom: 15px;
+    min-height: 53px;
+    padding: 6px 16px 6px 7px;
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .eb-bot-launcher svg {
+    width: 18px;
+    height: 18px;
+    padding: 10px;
+  }
+}
+
+
+
+/* ---------- Main popup ---------- */
+
+.eb-bot-panel {
+  position: fixed;
+  z-index: 9998;
+  right: 28px;
+  bottom: 96px;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(408px, calc(100vw - 32px));
+  max-height: min(740px, calc(100dvh - 116px));
+
+  overflow: hidden;
+  color: var(--eb-ink);
+  background: var(--eb-paper);
+
+  border: 1px solid rgba(173, 146, 112, 0.28);
+  border-radius: 5px;
+
+  box-shadow:
+    0 30px 90px rgba(49, 41, 31, 0.14),
+    0 8px 24px rgba(49, 41, 31, 0.07);
+}
+
+/* Thin champagne line at the top */
+
+.eb-bot-panel::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #b59a77 0%,
+    #e3d4bd 48%,
+    #b59a77 100%
+  );
+}
+
+/* ---------- Header ---------- */
+
+.eb-bot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  padding: 23px 24px 19px;
+  background: #fffefa;
+  border-bottom: 1px solid var(--eb-line);
+}
+
+.eb-bot-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.eb-bot-brand-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: #a58b68;
+  background: #f6f0e7;
+  border: 1px solid #e9ddcb;
+  border-radius: 50%;
+}
+
+.eb-bot-brand-icon svg {
+  stroke-width: 1.45;
+}
+
+.eb-bot-brand > div {
+  display: grid;
+  gap: 5px;
+}
+
+.eb-bot-brand strong {
+  color: var(--eb-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.eb-bot-brand span:not(.eb-bot-brand-icon) {
+  color: var(--eb-muted);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+}
+
+.eb-bot-icon-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: #7f766a;
+  background: transparent;
+  border: 1px solid var(--eb-line);
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    background 200ms ease,
+    border-color 200ms ease;
+}
+
+.eb-bot-icon-button:hover {
+  color: var(--eb-ink);
+  background: var(--eb-cream);
+  border-color: var(--eb-gold-light);
+}
+
+/* ---------- Progress indicator ---------- */
+
+.eb-bot-progress {
+  padding: 17px 25px 0;
+}
+
+.eb-bot-progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 9px;
+  color: var(--eb-muted);
+  font-size: 10px;
+  letter-spacing: 0.055em;
+}
+
+.eb-bot-progress-track {
+  height: 2px;
+  overflow: hidden;
+  background: #eee9e0;
+  border-radius: 10px;
+}
+
+.eb-bot-progress-value {
+  height: 100%;
+  background: linear-gradient(90deg, #b69a75, #ddc9aa);
+  transition: width 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Scrollable content ---------- */
+
+.eb-bot-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d8cbb9 transparent;
+}
+
+.eb-bot-question,
+.eb-bot-form {
+  padding: 28px 25px 25px;
+}
+
+/* ---------- Editorial typography ---------- */
+
+.eb-bot-eyebrow {
+  margin: 0 0 13px;
+  color: #a28764;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  line-height: 1.5;
+}
+
+.eb-bot-question h3,
+.eb-bot-form h3,
+.eb-bot-success h3 {
+  margin: 0;
+  color: var(--eb-ink);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.eb-bot-subtitle {
+  max-width: 310px;
+  margin: 11px 0 23px;
+
+  color: var(--eb-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* ---------- Question choices ---------- */
+
+.eb-bot-options {
+  display: grid;
+  gap: 9px;
+}
+
+.eb-bot-option {
+  position: relative;
+
+  display: flex;
+  width: 100%;
+  min-height: 49px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 13px 15px;
+  overflow: hidden;
+
+  color: #494239;
+  text-align: left;
+
+  background: #fff;
+  border: 1px solid #e9e3d9;
+  border-radius: 3px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 220ms ease,
+    background 220ms ease,
+    padding 220ms ease,
+    color 220ms ease;
+}
+
+.eb-bot-option span {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.eb-bot-option svg {
+  flex-shrink: 0;
+  color: #ad9b82;
+  stroke-width: 1.5;
+  transition: transform 220ms ease;
+}
+
+.eb-bot-option:hover,
+.eb-bot-option.is-selected {
+  color: var(--eb-ink);
+  background: #faf7f1;
+  border-color: #cbb69a;
+}
+
+.eb-bot-option:hover {
+  padding-left: 19px;
+}
+
+.eb-bot-option:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Back and skip actions ---------- */
+
+.eb-bot-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 21px;
+}
+
+.eb-bot-text-button {
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 5px 0;
+
+  color: #82786c;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  transition: color 180ms ease;
+}
+
+.eb-bot-text-button:hover {
+  color: #a1845f;
+}
+
+.eb-bot-text-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---------- Contact form ---------- */
+
+.eb-bot-form {
+  display: grid;
+  gap: 15px;
+}
+
+.eb-bot-form .eb-bot-subtitle {
+  margin: -5px 0 2px;
+}
+
+.eb-bot-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.eb-bot-field > span {
+  color: #62594e;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.eb-bot-field input,
+.eb-bot-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 13px;
+
+  color: var(--eb-ink);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+
+  background: #fff;
+  border: 1px solid #e7e0d5;
+  border-radius: 2px;
+  outline: none;
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
+}
+
+.eb-bot-field input:hover,
+.eb-bot-field textarea:hover {
+  border-color: #d5c5af;
+}
+
+.eb-bot-field input:focus,
+.eb-bot-field textarea:focus {
+  background: #fffefa;
+  border-color: #b69a75;
+  box-shadow: 0 0 0 3px rgba(182, 154, 117, 0.1);
+}
+
+.eb-bot-field input::placeholder,
+.eb-bot-field textarea::placeholder {
+  color: #aaa196;
+}
+
+.eb-bot-field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.eb-bot-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---------- Primary action ---------- */
+
+.eb-bot-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 3px;
+}
+
+.eb-bot-primary {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 12px 17px;
+
+  color: #fffdf9;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+
+  background: #302b26;
+  border: 1px solid #302b26;
+  border-radius: 2px;
+
+  cursor: pointer;
+
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
+}
+
+.eb-bot-primary svg {
+  stroke-width: 1.6;
+}
+
+.eb-bot-primary:hover {
+  background: #4a4034;
+  border-color: #4a4034;
+  transform: translateY(-1px);
+}
+
+.eb-bot-primary:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+/* ---------- Error state ---------- */
+
+.eb-bot-error {
+  margin: 0;
+  padding: 10px 12px;
+
+  color: #9b382f;
+  font-size: 11px;
+  line-height: 1.6;
+
+  background: #fbf1ef;
+  border-left: 2px solid #c67d72;
+}
+
+/* ---------- Success state ---------- */
+
+.eb-bot-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 42px 26px 36px;
+  text-align: center;
+}
+
+.eb-bot-success > svg {
+  margin-bottom: 19px;
+  color: #9c896d;
+  stroke-width: 1.3;
+}
+
+.eb-bot-success h3 {
+  font-size: 30px;
+}
+
+.eb-bot-success p {
+  max-width: 275px;
+  margin: 13px 0 24px;
+
+  color: var(--eb-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ---------- Footer signature ---------- */
+
+.eb-bot-footer {
+  padding: 14px 18px;
+
+  color: #9b8e7d;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.025em;
+
+  background: #faf8f3;
+  border-top: 1px solid #eee8de;
+}
+
+/* ---------- Loading ---------- */
+
+.eb-bot-spinner {
+  animation: eb-bot-spin 1s linear infinite;
+}
+
+@keyframes eb-bot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Mobile refinement ---------- */
+
+@media (max-width: 480px) {
+  .eb-bot-panel {
+    right: 10px;
+    bottom: 75px;
+
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 91px);
+
+    border-radius: 4px;
+  }
+
+  .eb-bot-header {
+    padding: 19px 17px 16px;
+  }
+
+  .eb-bot-brand strong {
+    font-size: 19px;
+  }
+
+  .eb-bot-progress {
+    padding: 15px 18px 0;
+  }
+
+  .eb-bot-question,
+  .eb-bot-form {
+    padding: 23px 18px 21px;
+  }
+
+  .eb-bot-question h3,
+  .eb-bot-form h3 {
+    font-size: 25px;
+  }
+
+  .eb-bot-option {
+    min-height: 47px;
+    padding: 12px;
+  }
+
+  .eb-bot-field-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .eb-bot-launcher {
+    right: 15px;
+    bottom: 15px;
+    min-height: 53px;
+    padding: 6px 16px 6px 7px;
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .eb-bot-launcher svg {
+    width: 18px;
+    height: 18px;
+    padding: 10px;
+  }
+
+  .eb-bot-footer {
+    font-size: 10px;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+
+.eb-bot-root button:focus-visible {
+  outline: 2px solid #b69a75;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-bot-root *,
+  .eb-bot-root *::before,
+  .eb-bot-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Launcher override for global site button styles ---------- */
+.eb-bot-root .eb-bot-launcher {
+  appearance: none;
+  -webkit-appearance: none;
+  color: #342e27 !important;
+  background: rgba(255, 254, 250, 0.96) !important;
+  border: 1px solid #e5d8c5 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 30px rgba(65, 52, 37, 0.10),
+              0 2px 6px rgba(65, 52, 37, 0.05) !important;
+}
+
+.eb-bot-root .eb-bot-launcher span {
+  color: #514538 !important;
+}
+
+.eb-bot-root .eb-bot-launcher svg {
+  color: #fffdf8 !important;
+  background: #a88d69 !important;
+}
+
+.eb-bot-root .eb-bot-launcher:hover {
+  background: #fffefa !important;
+  border-color: #cbb494 !important;
+  box-shadow: 0 12px 34px rgba(65, 52, 37, 0.15) !important;
+}
+
+.eb-bot-root .eb-bot-launcher:hover svg {
+  background: #857052 !important;
+}
+
