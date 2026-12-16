@@ -2796,15 +2796,17 @@ export default function Page() {
                     <FaPinterestP size={18} />
                   </a>
 
-                  <a
-                    href="https://wa.me/9693295858"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="WhatsApp"
-                    className="eb-social-whatsapp"
-                  >
-                    <FaWhatsapp size={19} />
-                  </a>
+                 
+<a
+  href="https://wa.me/919693295858"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="WhatsApp"
+  className="eb-social-whatsapp"
+>
+  <FaWhatsapp size={19} />
+</a>
+
 
                 </div>
               </div>
