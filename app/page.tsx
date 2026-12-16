@@ -69,107 +69,44 @@ import './scroll-reveal.css'
 import EnquiryBot from '@/components/EnquiryBot'
 
 
-
-const ASSET_ROOT = '/images';
-
-const asset = (folder: string, filename: string) =>
-  `${ASSET_ROOT}/${folder}/${filename}`;
-
 export const images = {
   // HERO
-  hero: asset('modeling', 'm1.JPG'),
-  heroVideo: asset('reels', 'v1.mp4'),
+  hero: '/images/modeling/m1.JPG',
+  heroVideo: '/images/reels/v1.mp4',
 
-  // ABOUT / INTRO
-  intro: asset('candid', 'c1.JPG'),
-  story: asset('bridal', 'b2.JPG'),
-  storyOne: asset('modeling', 'M1.JPG'),
-  storyTwo: asset('bridal', 'b1.JPG'),
-  storyThree: asset('ringceremony', 'rg3.JPG'),
+  // ABOUT
+  intro: '/images/candid/c1.JPG',
+  story: '/images/bridal/b2.JPG',
+  storyOne: '/images/modeling/M1.JPG',
+  storyTwo: '/images/bridal/b1.JPG',
+  storyThree: '/images/ringceremony/rg3.JPG',
 
   // PORTFOLIO
-  s1: asset('bridal', 'b5.JPG'),
-  s2: asset('ringceremony', 'rg2.JPG'),
-  s3: asset('bridal', 'b4.jpg'),
-  s4: asset('bridal', 'b3.jpg'),
-
-  // PORTRAITS
-  // Verify whether ringceremony.JPG is actually at this location.
-  portrait: `${ASSET_ROOT}/ringceremony.JPG`,
+  s1: '/images/bridal/b5.JPG',
+  s2: '/images/ringceremony/rg2.JPG',
+  s3: '/images/bridal/b4.JPG',
+  s4: '/images/bridal/b3.JPG',
 
   // SERVICES
-  servicePre: asset('modeling', 'm3.JPG'),
-  serviceRing: asset('ringceremony', 'rg4.JPG'),
-  serviceBengali: asset('bridal', 'b6.JPG'),
+  servicePre: '/images/modeling/m3.JPG',
+  serviceRing: '/images/ringceremony/rg4.JPG',
+  serviceBengali: '/images/bridal/b6.JPG',
 
   // TESTIMONIALS
-  testimonial: asset('ringceremony', 'rg5.JPG'),
+  testimonial: '/images/ringceremony/rg5.JPG',
 
   // DETAILS
-  hands: asset('modeling', 'hand.jpg'),
+  hands: '/images/modeling/hand.JPG',
 
-  // BIRTHDAY GALLERY
-  p1: asset('birthday', 'b5.JPG'),
-  p2: asset('birthday', 'b6.JPG'),
-  p3: asset('birthday', 'b7.JPG'),
-  p4: asset('birthday', 'b4.JPG'),
-  p5: asset('birthday', 'b3.JPG'),
-  p6: asset('birthday', 'b1.JPG'),
-  p7: asset('birthday', 'b2.JPG'),
+  // BIRTHDAY
+  p1: '/images/birthday/b5.JPG',
+  p2: '/images/birthday/b6.JPG',
+  p3: '/images/birthday/b7.JPG',
+  p4: '/images/birthday/b4.JPG',
+  p5: '/images/birthday/b3.JPG',
+  p6: '/images/birthday/b1.JPG',
+  p7: '/images/birthday/b2.JPG',
 } as const;
-
-
-// const images = {
-
-//   hero: '/images/modeling/m1.JPG',
-
-//   heroVideo: '/images/reels/v1.mp4',
-
-//   intro: '/images/candid/c1.JPG',
-
-//   story: '/images/bridal/b2.JPG',
-
-//   storyOne: '/images/modeling/M1.JPG',
-
-//   storyTwo: '/images/bridal/b1.JPG',
-
-//   storyThree: '/images/ringceremony/rg3.JPG',
-
-//   s1: '/images/bridal/b5.JPG',
-
-//   s2: '/images/ringceremony/rg2.JPG',
-
-//   s3: '/images/bridal/b4.jpg',
-
-//   s4: '/images/bridal/b3.jpg',
-
-//   portrait: '/images/ringceremony.JPG',
-
-//   servicePre: '/images/modeling/m3.JPG',
-
-//   serviceRing: '/images/ringceremony/rg4.JPG',
-
-//   serviceBengali: '/images/bridal/b6.JPG',
-
-//   testimonial: '/images/ringceremony/rg5.JPG',
-
-//   hands: '/images/modeling/hand.jpg',
-
-//   p1: '/images/birthday/b5.JPG',
-
-//   p2: '/images/birthday/b6.JPG',
-
-//   p3: '/images/birthday/b7.JPG',
-
-//   p4: '/images/birthday/b4.JPG',
-
-//   p5: '/images/birthday/b3.JPG',
-
-//   p6: '/images/birthday/b1.JPG',
-
-//   p7: '/images/birthday/b2.JPG',
-
-// };
 
 const navigation = [
 
@@ -215,6 +152,7 @@ const portfolio = [
     tall: true,
   },
 ]
+
 
 const quotePhotos = [
   {
@@ -826,86 +764,81 @@ export default function Page() {
         />
 
         <AnimatePresence>
-
           {menuOpen && (
-
             <motion.div
-
               className="mobile-menu"
-
-              initial={{ clipPath: 'inset(0 0 100% 0)' }}
-
-              animate={{ clipPath: 'inset(0)' }}
-
-              exit={{ clipPath: 'inset(0 0 100% 0)' }}
-
+              initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+              animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+              exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
               transition={
-
                 reduceMotion
-
                   ? { duration: 0 }
-
-                  : { duration: 0.55, ease: [0.76, 0, 0.24, 1] }
-
+                  : { duration: 0.65, ease: [0.76, 0, 0.24, 1] }
               }
-
             >
-
-              <button
-
-                className="close-menu"
-
-                onClick={() => setMenuOpen(false)}
-
-                aria-label="Close navigation menu"
-
-                type="button"
-
-              >
-
-                <X size={24} />
-
-              </button>
-
-              <p className="menu-kicker">EDITOR BHAI · WEDDING STORIES</p>
-
-              <div className="mobile-links">
-
-                {navigation.map((item, index) => (
-
-                  <a
-
-                    key={item.label}
-
-                    href={item.href}
-
-                    onClick={() => setMenuOpen(false)}
-
-                  >
-
-                    <span>0{index + 1}</span>
-
-                    {item.label}
-
-                    <ArrowUpRight size={19} />
-
+              <div className="mobile-menu-inner">
+                <div className="mobile-menu-top">
+                  <a href="#top" className="mobile-menu-logo"
+                    onClick={() => setMenuOpen(false)}>
+                    editor<em>bhai</em>
                   </a>
 
-                ))}
+                  <button
+                    className="close-menu"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="Close navigation menu"
+                    type="button"
+                  >
+                    <X size={23} strokeWidth={1.5} />
+                  </button>
+                </div>
 
+                <div className="mobile-menu-heading">
+                  <span>EXPLORE THE STUDIO</span>
+                  <p>Every story begins somewhere.</p>
+                </div>
+
+                <nav className="mobile-links" aria-label="Mobile navigation">
+                  {navigation.map((item, index) => (
+                    <motion.a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: reduceMotion ? 0 : 0.55,
+                        delay: reduceMotion ? 0 : 0.12 + index * 0.09,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <span className="mobile-link-number">
+                        0{index + 1}
+                      </span>
+
+                      <span className="mobile-link-label">
+                        {item.label}
+                      </span>
+
+                      <span className="mobile-link-arrow">
+                        <ArrowUpRight size={21} strokeWidth={1.4} />
+                      </span>
+                    </motion.a>
+                  ))}
+                </nav>
+
+                <div className="mobile-menu-bottom">
+                  <span>WEDDING PHOTOGRAPHY · CINEMATOGRAPHY</span>
+                  <p>Every love story deserves to be timeless.</p>
+                  <span className="mobile-menu-location">
+                    DEOGHAR, INDIA · AVAILABLE WORLDWIDE
+                  </span>
+                </div>
               </div>
-
-              <p className="menu-footer">
-
-                Every love story deserves to be timeless.
-
-              </p>
-
             </motion.div>
-
           )}
-
         </AnimatePresence>
+
 
         <main id="top">
 
@@ -2697,10 +2630,10 @@ export default function Page() {
               {/* Contact introduction */}
               <motion.div
                 className="eb-clean-contact-heading"
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
               >
                 <SectionLabel>LET'S MAKE IT LAST FOREVER</SectionLabel>
 
@@ -2714,216 +2647,193 @@ export default function Page() {
                   Planning your wedding? We'd love to hear your story
                   and help you preserve the moments that matter most.
                 </p>
-
-
-                <div className="eb-clean-contact-details">
-
-                  <div className="eb-clean-contact-item">
-                    <span className="eb-clean-contact-label">
-                      <Mail size={14} /> WRITE TO US
-                    </span>
-
-                    <a href="mailto:hello@editorbhai.com">
-                      hello@editorbhai.com
-                    </a>
-
-                    <button
-                      type="button"
-                      className="eb-clean-copy-button"
-                      onClick={copyContactEmail}
-                    >
-                      {emailCopied ? <Check size={14} /> : <Copy size={14} />}
-                      {emailCopied ? "Email copied" : "Copy email"}
-                    </button>
-                  </div>
-
-                  <div className="eb-clean-contact-item">
-                    <span className="eb-clean-contact-label">
-                      <CalendarDays size={14} /> BOOK A CONVERSATION
-                    </span>
-
-                    <a
-                      href="https://calendly.com/YOUR_CALENDLY_USERNAME"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Clock3 size={15} />
-                      Schedule a discovery call
-                      <ExternalLink size={13} />
-                    </a>
-
-                    <span className="eb-clean-contact-muted">
-                      Choose a time that works for you.
-                    </span>
-                  </div>
-
-                  <div className="eb-clean-contact-item">
-                    <span className="eb-clean-contact-label">
-                      <MapPin size={14} /> OUR LOCATION
-                    </span>
-
-                    <p>VIP Chowk Deoghar, India</p>
-
-                    <a
-                      href="https://maps.app.goo.gl/CKz7rp73DFLTMutQ7?g_st=awb"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Get directions <ArrowUpRight size={14} />
-                    </a>
-
-                    <span className="eb-clean-contact-muted">
-                      Available for destination weddings.
-                    </span>
-                  </div>
-
-                  <div className="eb-clean-contact-item">
-                    <span className="eb-clean-contact-label">
-                      <Phone size={14} /> LET'S CONNECT
-                    </span>
-
-                    <a
-                      href="https://wa.me/9693295858?text=Hello%20Editor%20Bhai%2C%20I%27d%20like%20to%20discuss%20my%20wedding."
-                      target="_blank"
-                      rel="noreferrer"
-                      className="eb-clean-whatsapp-link"
-                    >
-                      <FaWhatsapp size={18} />
-                      Chat on WhatsApp
-                      <ArrowUpRight size={13} />
-                    </a>
-
-                    <a href="tel:+91YOURPHONENUMBER">
-                      <Phone size={14} />
-                      Call our studio
-                    </a>
-                  </div>
-
-                </div>
-
               </motion.div>
 
-              {/* Simple contact information */}
-              <div className="eb-clean-contact-details">
+              {/* Contact information */}
+              <motion.div
+                className="eb-clean-contact-details"
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.8, delay: 0.15 }}
+              >
 
+                {/* Email */}
                 <div className="eb-clean-contact-item">
-                  <span className="eb-clean-contact-label">WRITE TO US</span>
+                  <span className="eb-clean-contact-label">
+                    <Mail size={14} /> WRITE TO US
+                  </span>
+
                   <a href="mailto:hello@editorbhai.com">
                     hello@editorbhai.com
                   </a>
+
+                  <button
+                    type="button"
+                    className="eb-clean-copy-button"
+                    onClick={copyContactEmail}
+                  >
+                    {emailCopied ? <Check size={14} /> : <Copy size={14} />}
+                    {emailCopied ? "Email copied" : "Copy email"}
+                  </button>
                 </div>
 
+                {/* Discovery call */}
                 <div className="eb-clean-contact-item">
-                  <span className="eb-clean-contact-label">SAY HELLO</span>
+                  <span className="eb-clean-contact-label">
+                    <CalendarDays size={14} /> BOOK A CONVERSATION
+                  </span>
+
                   <a
-                    href="https://wa.me/9693295858"
+                    href="https://calendly.com/YOUR_CALENDLY_USERNAME"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    WhatsApp enquiries ↗
+                    <Clock3 size={15} />
+                    Schedule a discovery call
+                    <ExternalLink size={13} />
                   </a>
+
+                  <span className="eb-clean-contact-muted">
+                    Choose a time that works for you.
+                  </span>
                 </div>
 
+                {/* Location */}
                 <div className="eb-clean-contact-item">
-                  <span className="eb-clean-contact-label">OUR LOCATION</span>
-                  <p>VIP Chowk Deoghar, India</p>
+                  <span className="eb-clean-contact-label">
+                    <MapPin size={14} /> OUR LOCATION
+                  </span>
+
+                  <p>VIP Chowk, Deoghar, India</p>
+
+                  <a
+                    href="https://maps.app.goo.gl/CKz7rp73DFLTMutQ7?g_st=awb"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Get directions <ArrowUpRight size={14} />
+                  </a>
+
                   <span className="eb-clean-contact-muted">
                     Available for destination weddings.
                   </span>
                 </div>
 
+                {/* WhatsApp and phone */}
                 <div className="eb-clean-contact-item">
-                  <span className="eb-clean-contact-label">FOLLOW OUR STORIES</span>
+                  <span className="eb-clean-contact-label">
+                    <Phone size={14} /> LET'S CONNECT
+                  </span>
 
-                  <div className="eb-clean-socials eb-clean-social-icons">
+                  <a
+                    href="https://wa.me/9693295858?text=Hello%20Editor%20Bhai%2C%20I%27d%20like%20to%20discuss%20my%20wedding."
+                    target="_blank"
+                    rel="noreferrer"
+                    className="eb-clean-whatsapp-link"
+                  >
+                    <FaWhatsapp size={18} />
+                    Chat on WhatsApp
+                    <ArrowUpRight size={13} />
+                  </a>
 
-                    <a
-                      href="https://www.instagram.com/editor__bhai._?exln=MTMzNGs0a2VudzRmbA=="
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Instagram"
-                      className="eb-social-instagram"
-                    >
-                      <FaInstagram size={19} />
-                    </a>
-
-                    <a
-                      href="https://www.facebook.com/YOUR_FACEBOOK_PAGE"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Facebook"
-                      className="eb-social-facebook"
-                    >
-                      <FaFacebook size={19} />
-                    </a>
-
-                    <a
-                      href="https://youtube.com/@editorbhai-o3w?si=qW-UAV_Fu1UbefW5"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="YouTube"
-                      className="eb-social-youtube"
-                    >
-                      <FaYoutube size={20} />
-                    </a>
-
-                    <a
-                      href="https://www.pinterest.com/YOUR_PINTEREST_USERNAME/"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Pinterest"
-                      className="eb-social-pinterest"
-                    >
-                      <FaPinterestP size={18} />
-                    </a>
-
-                    <a
-                      href="https://wa.me/9693295858"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="WhatsApp"
-                      className="eb-social-whatsapp"
-                    >
-                      <FaWhatsapp size={19} />
-                    </a>
-
-                    <a
-                      href="https://calendar.google.com/"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Google Calendar"
-                      className="eb-social-calendar"
-                    >
-                      <SiGooglecalendar size={18} />
-                    </a>
-
-                  </div>
-
+                  <a href="tel:+919693295858">
+                    <Phone size={14} />
+                    Call our studio
+                  </a>
                 </div>
 
+              </motion.div>
+
+              {/* Social media */}
+              <div className="eb-clean-social-section">
+
+                <span className="eb-clean-contact-label">
+                  FOLLOW OUR STORIES
+                </span>
+
+                <div className="eb-clean-socials eb-clean-social-icons">
+
+                  <a
+                    href="https://www.instagram.com/editor__bhai._?exln=MTMzNGs0a2VudzRmbA=="
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="eb-social-instagram"
+                  >
+                    <FaInstagram size={19} />
+                  </a>
+
+                  <a
+                    href="https://www.facebook.com/YOUR_FACEBOOK_PAGE"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Facebook"
+                    className="eb-social-facebook"
+                  >
+                    <FaFacebook size={19} />
+                  </a>
+
+                  <a
+                    href="https://youtube.com/@editorbhai-o3w?si=qW-UAV_Fu1UbefW5"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="YouTube"
+                    className="eb-social-youtube"
+                  >
+                    <FaYoutube size={20} />
+                  </a>
+
+                  <a
+                    href="https://www.pinterest.com/YOUR_PINTEREST_USERNAME/"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Pinterest"
+                    className="eb-social-pinterest"
+                  >
+                    <FaPinterestP size={18} />
+                  </a>
+
+                  <a
+                    href="https://wa.me/9693295858"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="WhatsApp"
+                    className="eb-social-whatsapp"
+                  >
+                    <FaWhatsapp size={19} />
+                  </a>
+
+                </div>
               </div>
 
-              {/* Small closing thought */}
+              {/* Closing thought */}
               <div className="eb-clean-contact-note">
                 <p>
                   “The day may pass. The memories are yours to keep.”
                 </p>
-                <span>PHOTOGRAPHS WITH FEELING · FILMS WITH SOUL</span>
+
+                <span>
+                  PHOTOGRAPHS WITH FEELING · FILMS WITH SOUL
+                </span>
               </div>
 
-              {/* Minimal footer */}
+              {/* Footer */}
               <footer className="eb-clean-footer">
+
                 <a href="#top" className="eb-clean-footer-logo">
                   editor<em>bhai</em>
                 </a>
 
                 <span className="eb-clean-footer-copy">
-                  © {new Date().getFullYear()} Editor Bhai. All rights reserved.
+                  © {new Date().getFullYear()} Editor Bhai.
+                  All rights reserved.
                 </span>
 
                 <a href="#top" className="eb-clean-footer-top">
                   BACK TO TOP ↑
                 </a>
+
               </footer>
 
             </div>
@@ -3008,7 +2918,7 @@ export default function Page() {
         )}
 
       </AnimatePresence>
-      
+
       <EnquiryBot />
 
     </>
