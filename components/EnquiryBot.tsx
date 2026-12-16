@@ -109,8 +109,8 @@ export default function EnquiryBot() {
       return
     }
 
-    // const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
-    const accessKey = '24d771f3-203e-4413-944d-d59e1aadfa42'
+    // const accessKey = process.env.XXXX
+    const accessKey = 'b65117b6-8f0a-45ed-b1db-8c007757a58c'
 
     if (!accessKey) {
       setError('The enquiry form is not configured yet. Please try again later.')

@@ -69,57 +69,107 @@ import './scroll-reveal.css'
 import EnquiryBot from '@/components/EnquiryBot'
 
 
-const images = {
 
-  hero: '/images/modeling/m1.JPG',
+const ASSET_ROOT = '/images';
 
-  heroVideo: '/images/reels/v1.mp4',
+const asset = (folder: string, filename: string) =>
+  `${ASSET_ROOT}/${folder}/${filename}`;
 
-  intro: '/images/candid/c1.JPG',
+export const images = {
+  // HERO
+  hero: asset('modeling', 'm1.JPG'),
+  heroVideo: asset('reels', 'v1.mp4'),
 
-  story: '/images/bridal/b2.JPG',
+  // ABOUT / INTRO
+  intro: asset('candid', 'c1.JPG'),
+  story: asset('bridal', 'b2.JPG'),
+  storyOne: asset('modeling', 'M1.JPG'),
+  storyTwo: asset('bridal', 'b1.JPG'),
+  storyThree: asset('ringceremony', 'rg3.JPG'),
 
-  storyOne: '/images/modeling/M1.JPG',
+  // PORTFOLIO
+  s1: asset('bridal', 'b5.JPG'),
+  s2: asset('ringceremony', 'rg2.JPG'),
+  s3: asset('bridal', 'b4.jpg'),
+  s4: asset('bridal', 'b3.jpg'),
 
-  storyTwo: '/images/bridal/b1.JPG',
+  // PORTRAITS
+  // Verify whether ringceremony.JPG is actually at this location.
+  portrait: `${ASSET_ROOT}/ringceremony.JPG`,
 
-  storyThree: '/images/ringceremony/rg3.JPG',
+  // SERVICES
+  servicePre: asset('modeling', 'm3.JPG'),
+  serviceRing: asset('ringceremony', 'rg4.JPG'),
+  serviceBengali: asset('bridal', 'b6.JPG'),
 
-  s1: '/images/bridal/b5.JPG',
+  // TESTIMONIALS
+  testimonial: asset('ringceremony', 'rg5.JPG'),
 
-  s2: '/images/ringceremony/rg2.JPG',
+  // DETAILS
+  hands: asset('modeling', 'hand.jpg'),
 
-  s3: '/images/bridal/b4.jpg',
+  // BIRTHDAY GALLERY
+  p1: asset('birthday', 'b5.JPG'),
+  p2: asset('birthday', 'b6.JPG'),
+  p3: asset('birthday', 'b7.JPG'),
+  p4: asset('birthday', 'b4.JPG'),
+  p5: asset('birthday', 'b3.JPG'),
+  p6: asset('birthday', 'b1.JPG'),
+  p7: asset('birthday', 'b2.JPG'),
+} as const;
 
-  s4: '/images/bridal/b3.jpg',
 
-  portrait: '/images/ringceremony.JPG',
+// const images = {
 
-  servicePre: '/images/modeling/m3.JPG',
+//   hero: '/images/modeling/m1.JPG',
 
-  serviceRing: '/images/ringceremony/rg4.JPG',
+//   heroVideo: '/images/reels/v1.mp4',
 
-  serviceBengali: '/images/bridal/b6.JPG',
+//   intro: '/images/candid/c1.JPG',
 
-  testimonial: '/images/ringceremony/rg5.JPG',
+//   story: '/images/bridal/b2.JPG',
 
-  hands: '/images/modeling/hand.jpg',
+//   storyOne: '/images/modeling/M1.JPG',
 
-  p1: '/images/birthday/b5.JPG',
+//   storyTwo: '/images/bridal/b1.JPG',
 
-  p2: '/images/birthday/b6.JPG',
+//   storyThree: '/images/ringceremony/rg3.JPG',
 
-  p3: '/images/birthday/b7.JPG',
+//   s1: '/images/bridal/b5.JPG',
 
-  p4: '/images/birthday/b4.JPG',
+//   s2: '/images/ringceremony/rg2.JPG',
 
-  p5: '/images/birthday/b3.JPG',
+//   s3: '/images/bridal/b4.jpg',
 
-  p6: '/images/birthday/b1.JPG',
+//   s4: '/images/bridal/b3.jpg',
 
-  p7: '/images/birthday/b2.JPG',
+//   portrait: '/images/ringceremony.JPG',
 
-};
+//   servicePre: '/images/modeling/m3.JPG',
+
+//   serviceRing: '/images/ringceremony/rg4.JPG',
+
+//   serviceBengali: '/images/bridal/b6.JPG',
+
+//   testimonial: '/images/ringceremony/rg5.JPG',
+
+//   hands: '/images/modeling/hand.jpg',
+
+//   p1: '/images/birthday/b5.JPG',
+
+//   p2: '/images/birthday/b6.JPG',
+
+//   p3: '/images/birthday/b7.JPG',
+
+//   p4: '/images/birthday/b4.JPG',
+
+//   p5: '/images/birthday/b3.JPG',
+
+//   p6: '/images/birthday/b1.JPG',
+
+//   p7: '/images/birthday/b2.JPG',
+
+// };
 
 const navigation = [
 
@@ -2733,7 +2783,7 @@ export default function Page() {
                     </span>
 
                     <a
-                      href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=Hello%20Editor%20Bhai%2C%20I%27d%20like%20to%20discuss%20my%20wedding."
+                      href="https://wa.me/9693295858?text=Hello%20Editor%20Bhai%2C%20I%27d%20like%20to%20discuss%20my%20wedding."
                       target="_blank"
                       rel="noreferrer"
                       className="eb-clean-whatsapp-link"
@@ -2766,7 +2816,7 @@ export default function Page() {
                 <div className="eb-clean-contact-item">
                   <span className="eb-clean-contact-label">SAY HELLO</span>
                   <a
-                    href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+                    href="https://wa.me/9693295858"
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -2828,7 +2878,7 @@ export default function Page() {
                     </a>
 
                     <a
-                      href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+                      href="https://wa.me/9693295858"
                       target="_blank"
                       rel="noreferrer"
                       aria-label="WhatsApp"
