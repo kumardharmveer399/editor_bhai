@@ -94,6 +94,20 @@ export const images = {
 
   // TESTIMONIALS
   testimonial: '/images/ringceremony/rg5.JPG',
+  
+  // review
+  r1: '/images/review/r1.jpeg',
+
+  r2: '/images/review/r2.jpeg',
+
+  r3: '/images/review/r3.jpeg',
+
+  r4: '/images/review/r4.jpeg',
+
+  r5: '/images/review/r5.jpeg',
+
+  r6: '/images/review/r6.jpeg',
+
 
   // DETAILS
   hands: '/images/modeling/hand.JPG',
@@ -576,49 +590,49 @@ export default function Page() {
         location: "Jaipur Wedding",
         quote:
           "Every photograph feels like a little piece of our wedding day. The team captured the emotions so beautifully.",
-        image: images.testimonial,
+        image: images.r1,
       },
       {
         name: "Riya & Kunal",
         location: "Destination Wedding",
         quote:
           "From the candid moments to the grand celebrations, everything was captured with so much care and creativity.",
-        image: images.testimonial,
+        image: images.r2,
       },
       {
         name: "Ananya Sharma",
         location: "Kolkata Wedding",
         quote:
           "We absolutely loved the photographs and film. Watching them takes us right back to the happiest day of our lives.",
-        image: images.testimonial,
+        image: images.r3,
       },
       {
         name: "Priya & Aditya",
         location: "Udaipur Wedding",
         quote:
           "Professional, warm, and incredibly talented. They captured all the little moments we would have otherwise missed.",
-        image: images.testimonial,
+        image: images.r4,
       },
       {
         name: "Ishita & Rahul",
         location: "Delhi Wedding",
         quote:
           "The photographs tell our story perfectly. Every frame feels natural, emotional, and timeless.",
-        image: images.testimonial,
+        image: images.r5,
       },
       {
         name: "Sneha & Arjun",
         location: "Goa Wedding",
         quote:
           "From our first conversation to the final film, the entire experience felt personal and wonderful.",
-        image: images.testimonial,
+        image: images.r6,
       },
       {
         name: "Kavya & Rohan",
         location: "Mumbai Wedding",
         quote:
           "The candid pictures, beautiful colours, and thoughtful storytelling made our memories even more special.",
-        image: images.testimonial,
+        image: images.r1,
       },
       {
         name: "Neha & Vikram",
@@ -2796,16 +2810,16 @@ export default function Page() {
                     <FaPinterestP size={18} />
                   </a>
 
-                 
-<a
-  href="https://wa.me/919693295858"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="WhatsApp"
-  className="eb-social-whatsapp"
->
-  <FaWhatsapp size={19} />
-</a>
+
+                  <a
+                    href="https://wa.me/919693295858"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="eb-social-whatsapp"
+                  >
+                    <FaWhatsapp size={19} />
+                  </a>
 
 
                 </div>
