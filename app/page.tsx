@@ -2726,16 +2726,18 @@ export default function Page() {
                     <Phone size={14} /> LET'S CONNECT
                   </span>
 
+
                   <a
-                    href="https://wa.me/9693295858?text=Hello%20Editor%20Bhai%2C%20I%27d%20like%20to%20discuss%20my%20wedding."
+                    href="https://api.whatsapp.com/send?phone=919693295858&text=Hello%20Editor%20Bhai%2C%20I%27d%20like%20to%20discuss%20my%20wedding."
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="eb-clean-whatsapp-link"
                   >
                     <FaWhatsapp size={18} />
                     Chat on WhatsApp
                     <ArrowUpRight size={13} />
                   </a>
+
 
                   <a href="tel:+919693295858">
                     <Phone size={14} />
